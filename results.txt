@@ -1,0 +1,20 @@
+Experiment 7 - GPU Profiling and Utilization
+GPU: NVIDIA GeForce RTX 5060 Ti
+PyTorch: 2.11.0+cu128
+
+BASELINE
+Total time: 3.876 s
+Per batch: 19.38 ms
+Throughput: 51.6 batches/s
+Checksum: 4.198830e+09
+
+OPTIMIZED
+Total time: 1.933 s
+Per batch: 9.67 ms
+Throughput: 103.4 batches/s
+Checksum: 4.198830e+09
+
+Speedup: 2.01x
+Execution time reduction: 50.1 percent
+
+Note: CUPTI profiling events were unavailable; GPU kernel timeline and overlap could not be verified.

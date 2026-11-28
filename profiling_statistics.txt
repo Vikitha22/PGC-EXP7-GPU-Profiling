@@ -1,0 +1,115 @@
+EXPERIMENT 7 - NVIDIA NSIGHT SYSTEMS
+
+BASELINE
+
+NOTICE: Existing SQLite export found: nsys_baseline.sqlite
+        It is assumed file was previously exported from: nsys_baseline.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [nsys_baseline.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.6.1\target-windows-x64\reports\cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     65.5       1233955571        609  2026199.6  2011462.0   1981831   2464434      55095.1  void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(T1::Params)                      
+     11.2        211520717        609   347324.7   345648.0    327057    594021      15173.4  void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, st…
+     11.2        210516670        609   345676.0   342513.0    296115    621060      24947.6  void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, floa…
+     10.6        199657148        609   327844.2   326481.0    287891    563142      11106.3  void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::launch_clamp_scalar(a…
+      1.5         27690797        203   136407.9   135962.0    131515    156057       2899.7  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapp…
+
+Processing [nsys_baseline.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.6.1\target-windows-x64\reports\cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  ---------  ---------  --------  --------  -----------  ----------------------------
+     99.9       2015813933    204  9881440.8  9734910.0   1090639  15176122     928515.6  [CUDA memcpy Host-to-Device]
+      0.1          1191476    203     5869.3     5792.0      5503      8224        399.6  [CUDA memcpy Device-to-Host]
+
+Processing [nsys_baseline.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.6.1\target-windows-x64\reports\cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)            Name          
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ------------------------
+     94.5       3874928191        407  9520708.1  9397680.0     73464  16648043     913783.5  cudaMemcpyAsync         
+      2.1         84815185       2030    41780.9     5054.5      4210  28560256     865193.7  cudaLaunchKernel        
+      1.8         72433091        412   175808.5      808.5       416  71735749    3534113.3  cudaStreamIsCapturing   
+      0.6         26519626          4  6629906.5  8244135.5   1588891   8442464    3362343.3  cuLibraryLoadData       
+      0.5         20210670        407    49657.7    26255.0      6371    363604      41893.4  cudaStreamSynchronize   
+      0.2          9065059        609    14885.2     5475.0      4407    442500      22043.4  cuLaunchKernel          
+      0.2          6308428          1  6308428.0  6308428.0   6308428   6308428          0.0  cudaFree                
+      0.0          1519548          8   189943.5   154719.5      6338    533679     167715.2  cudaMalloc              
+      0.0          1254219        609     2059.5      335.0       150    892619      36150.4  cuKernelGetFunction     
+      0.0           698207          5   139641.4   157610.0      4551    222553      82810.6  cuLibraryGetKernel      
+      0.0           493604       1338      368.9      145.0        85    114377       4285.3  cuGetProcAddress_v2     
+      0.0           383426         18    21301.4      405.5       294    374730      88204.6  cudaEventCreateWithFlags
+      0.0           296597          4    74149.3      450.5       175    295521     147581.2  cuModuleGetLoadingMode  
+      0.0           195881          5    39176.2     1049.0       719    191409      85101.8  cuInit                  
+      0.0            30737          4     7684.3     4924.5      4082     16806       6105.7  cudaDeviceSynchronize   
+      0.0            18752          1    18752.0    18752.0     18752     18752          0.0  cuCtxSynchronize        
+      0.0            14834          3     4944.7     3575.0      1107     10152       4675.5  cudaGetDeviceProperties 
+      0.0             4615          2     2307.5     2307.5       319      4296       2812.2  cudaGetDriverEntryPoint 
+      0.0             2685          4      671.3      505.5       373      1301        431.3  cuDeviceGetLuid         
+
+
+OPTIMIZED
+
+NOTICE: Existing SQLite export found: nsys_optimized.sqlite
+        It is assumed file was previously exported from: nsys_optimized.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [nsys_optimized.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.6.1\target-windows-x64\reports\cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     65.7       1254042247        609  2059182.7  2054178.0   1990310   2518445      37560.4  void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(T1::Params)                      
+     11.2        213647706        609   350817.3   346992.0    322513    540008      11142.0  void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, st…
+     11.1        212539417        609   348997.4   345616.0    321649    390318       7837.6  void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, floa…
+     10.6        201525074        609   330911.5   325233.0    286419    589605      15920.3  void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::launch_clamp_scalar(a…
+      1.4         27666558        203   136288.5   136025.0    131834    154649       2303.2  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapp…
+
+Processing [nsys_optimized.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.6.1\target-windows-x64\reports\cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  ---------  ---------  --------  --------  -----------  ----------------------------
+     99.9       1006636876    204  4934494.5  4948568.5    448556   5183733     316483.0  [CUDA memcpy Host-to-Device]
+      0.1          1192905    203     5876.4     5760.0      5663     14432        655.9  [CUDA memcpy Device-to-Host]
+
+Processing [nsys_optimized.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.6.1\target-windows-x64\reports\cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)    Med (ns)   Min (ns)  Max (ns)   StdDev (ns)              Name            
+ --------  ---------------  ---------  -----------  ---------  --------  ---------  -----------  ----------------------------
+     52.5       1110282502       2030     546937.2     6336.0      4026   18770389    2809919.9  cudaLaunchKernel            
+     36.4        770183641          6  128363940.2    19312.5      5913  752794952  305985852.7  cudaDeviceSynchronize       
+      5.6        118316138          6   19719356.3  8337491.0    367207   90276912   34750616.4  cudaHostAlloc               
+      3.2         68680119        609     112775.2     7643.0      4045   15474033    1230904.7  cuLaunchKernel              
+      1.4         29085489          4    7271372.3  8544389.0   1979359   10017352    3596170.9  cuLibraryLoadData           
+      0.3          5427058        407      13334.3    10225.0      5220    1004330      49527.6  cudaMemcpyAsync             
+      0.2          3314159          1    3314159.0  3314159.0   3314159    3314159          0.0  cudaFree                    
+      0.1          2308070         14     164862.1   125952.0      4391     461080     115990.0  cudaMalloc                  
+      0.1          1924651        128      15036.3     1593.5       618     656304      75312.5  cudaStreamCreateWithPriority
+      0.1          1119548        609       1838.3      295.0       163     902820      36570.3  cuKernelGetFunction         
+      0.0           821204        419       1959.9     1747.0       738      16687       1118.4  cudaEventRecordWithFlags    
+      0.0           740868        406       1824.8     1576.0       839      48797       2581.9  cudaStreamWaitEvent         
+      0.0           652920       1246        524.0      403.0       239      29252        930.6  cudaStreamIsCapturing       
+      0.0           239482       1338        179.0      137.0        79       4774        211.0  cuGetProcAddress_v2         
+      0.0            81058          1      81058.0    81058.0     81058      81058          0.0  cudaStreamSynchronize       
+      0.0            77173          5      15434.6    17186.0      6714      18752       4920.0  cuLibraryGetKernel          
+      0.0            41475         34       1219.9      608.5       406       8005       1504.5  cudaEventCreateWithFlags    
+      0.0            35965          1      35965.0    35965.0     35965      35965          0.0  cuCtxSynchronize            
+      0.0            18971          5       3794.2     1258.0       390      13297       5430.4  cuInit                      
+      0.0            17989          3       5996.3     5955.0      1367      10667       4650.1  cudaGetDeviceProperties     
+      0.0            11833          8       1479.1      386.0       333       5053       2043.3  cudaEventDestroy            
+      0.0            10556          4       2639.0      341.5       186       9687       4700.0  cuModuleGetLoadingMode      
+      0.0             2859          2       1429.5     1429.5       276       2583       1631.3  cudaGetDriverEntryPoint     
+      0.0             2650          1       2650.0     2650.0      2650       2650          0.0  cudaEventQuery              
+      0.0             1352          4        338.0      314.0       312        412         49.3  cuDeviceGetLuid             
+
